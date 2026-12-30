@@ -108,6 +108,10 @@ def send_slack_notifications(
 
     parsed_date = parser.parse(request_start_time)
 
+    # Default formatted date in UTC, used when no per-recipient timezone is
+    # available (e.g. users_lookupByEmail fails) and for the audit channel.
+    formatted_date = parsed_date.astimezone(tz.UTC).strftime("%B %d, %Y at %I:%M %p %Z")
+
     for recipient in recipients:
         try:
             recipient_slack_user = slack_client.users_lookupByEmail(email=recipient)
@@ -119,7 +123,7 @@ def send_slack_notifications(
 
         # Format date, localized to recipient's timezone
         localized_date = parsed_date.astimezone(recipient_timezone)
-        formatted_date = localized_date.strftime("%B %d, %Y at %I:%M %p %Z")
+        recipient_formatted_date = localized_date.strftime("%B %d, %Y at %I:%M %p %Z")
 
         # Build message using Slack blocks
         message_blocks = [
@@ -148,7 +152,7 @@ def send_slack_notifications(
                     },
                     {
                         "type": "mrkdwn",
-                        "text": f"*Start time:*\n{formatted_date}",
+                        "text": f"*Start time:*\n{recipient_formatted_date}",
                     },
                     {"type": "mrkdwn", "text": f"*Role:*\n{role}"},
                     {
