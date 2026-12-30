@@ -87,6 +87,12 @@ amplify/backend/function/teamapplicationboto3layer/lib/python/lib/
 __pycache__/
 *.pyc
 
+# pipenv virtualenv location pointer — created by `pipenv install` when
+# PIPENV_VENV_IN_PROJECT=1 or when pipenv records the venv location. This
+# file contains an absolute path from the local machine, so committing it
+# breaks pipenv on any other machine (e.g. the Amplify build server).
+.venv
+
 # Amplify environment identifiers (account IDs, region, env names).
 # Deliberately untracked in this fork.
 amplify/team-provider-info.json
