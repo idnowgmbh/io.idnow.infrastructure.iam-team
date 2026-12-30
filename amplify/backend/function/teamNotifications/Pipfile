@@ -11,6 +11,8 @@ boto3 = "*"
 slack_sdk = "*"
 setuptools = "*"
 wheel = "*"
+urllib3 = ">=2.8.0"
+python-dateutil = "<4"
 
 [requires]
 python_version = "3.13"
