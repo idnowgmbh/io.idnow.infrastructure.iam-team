@@ -59,6 +59,29 @@ updates:
       interval: "monthly"
     open-pull-requests-limit: 3
 
+  # The Node Lambdas bundle their own dependencies in src/yarn.lock. The root
+  # npm entry above does not traverse them, which is why a critical
+  # fast-xml-parser advisory in teamgetLogs/teamqueryLogs went unnoticed until
+  # the lockfiles were audited directly. Dependabot's npm ecosystem handles
+  # yarn.lock, so each function needs its own entry.
+  - package-ecosystem: "npm"
+    directory: "/amplify/backend/function/teamStatus/src"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 3
+
+  - package-ecosystem: "npm"
+    directory: "/amplify/backend/function/teamgetLogs/src"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 3
+
+  - package-ecosystem: "npm"
+    directory: "/amplify/backend/function/teamqueryLogs/src"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 3
+
   # Keep the pinned actions in .github/workflows current.
   - package-ecosystem: "github-actions"
     directory: "/"
